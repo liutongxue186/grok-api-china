@@ -1,16 +1,18 @@
 # Grok API 国内怎么调？2026 Grok 接口调用完整指南（OpenAI 兼容中转 · 人民币余额）
 
-> 想把 **Grok / xAI** 的模型接进自己的程序、脚本或工作流，但卡在「官网要海外卡 + 国内访问不稳」？这个仓库讲清楚国内调通 Grok API 的思路，以及它和网页会员（代充）的区别。
+> 📌 **最后更新：2026 年 11 月 27 日** ｜ 复核网页订阅与 API 账务口径，模型名一律以官方开发者文档为准。
+
+> 想把 **Grok / xAI** 的模型接进自己的程序、脚本或工作流，但卡在「国内访问不稳 + 余额充值」？这个仓库讲清楚国内调通 Grok API 的思路，以及它和网页会员订阅的区别。
 >
-> **关键词**：Grok API 国内、Grok 接口、Grok API 中转、grok api、xAI API、Grok API 人民币、Grok 4 API、Grok 怎么接入代码。
+> **说明**：2026 年 10 月起官方网页订阅改为 The X Subscription 四档，结账页陆续开放支付宝／银联；但 **API 开发者余额与网页订阅仍是两套独立账务**，订阅里的用量池不能折算成 API 额度。
 
 ## Grok API 是什么
 
-xAI 提供官方 API（`api.x.ai`），采用 **OpenAI 兼容格式**，模型走 Grok 4 系列（最新旗舰对应官网 Grok 4.6 的能力）。适合把 Grok 接进聊天机器人、自动化脚本、RAG 检索、内容生成等自有流程。
+xAI 提供官方 API（`api.x.ai`），采用 **OpenAI 兼容格式**。模型名与可用版本以 xAI 开发者文档为准，不同时期命名会调整，**不要在代码里写死版本号**。适合把 Grok 接进聊天机器人、自动化脚本、RAG 检索、内容生成等自有流程。
 
 ## 官方直连的两个坑
 
-- **支付**：开通 API 余额要海外信用卡，国内卡基本被拒；
+- **支付**：开发者余额的充值通道与网页订阅相互独立。网页结账页自 2026 年 10 月底起陆续出现支付宝／银联，但这不代表 API 余额也能用同样方式充值；
 - **网络**：`api.x.ai` 国内访问不稳定，直连容易超时。
 
 ## 国内怎么调通（OpenAI 兼容中转）
@@ -26,7 +28,7 @@ client = OpenAI(
 )
 
 resp = client.chat.completions.create(
-    model="grok-4",                       # 模型名以官方文档为准
+    model="你的模型名",                  # 以 xAI 开发者文档为准，勿写死版本
     messages=[{"role": "user", "content": "用一句话解释什么是向量检索"}]
 )
 print(resp.choices[0].message.content)
@@ -38,20 +40,20 @@ print(resp.choices[0].message.content)
 
 很多人会混淆，这里说清：
 
-| 维度 | SuperGrok 会员（网页版，可代充） | Grok API（开发者余额） |
+| 维度 | The X Subscription 会员（网页版） | Grok API（开发者余额） |
 |------|----------------------------------|------------------------|
 | 用途 | 在 grok.com 网页/App 用 | 接进自己的代码/产品 |
-| 计费 | 月付订阅 | 按 token 计费 |
+| 计费 | 月付／年付订阅 | 按 token 计费 |
 | 开通 | 可走人民币代充，见 [Grok 代充官网](https://grokvip.top) | 需开发者余额 |
 | 关系 | 权益写入你的 Grok 账号 | 独立账户，互不相通 |
 
-需要网页全功能（DeepSearch、PDF/PPT 生成、视频输入）→ 走 [Grok 代充官网](https://grokvip.top) 开会员；需要把 Grok 嵌进程序 → 看 [Grok API 国内调用详解](https://grokvip.top/guides/grok-api-china-2026/)。
+需要网页端功能（DeepSearch、文档生成等，各档可见能力以账号内显示为准）→ 走 [Grok 代充官网](https://grokvip.top) 开会员；需要把 Grok 嵌进程序 → 看 [Grok API 国内调用详解](https://grokvip.top/guides/grok-api-china-2026/)。
 
 ## 选型建议
 
-- **只聊天 / 写文案** → 会员代充更省心，人民币直付、几分钟到账；
+- **只聊天 / 写文案** → 会员订阅更省心，可走官方直付或人民币代充；
 - **要嵌进代码 / 批量调用** → 走 API 中转，按量付费；
-- **预算敏感又想试** → 先开 Lite 档会员或小额 API 额度试水。
+- **预算敏感又想试** → 先用现行最低档 Plus，或充小额 API 额度试水。
 
 ## FAQ
 
@@ -74,4 +76,4 @@ print(resp.choices[0].message.content)
 
 延伸阅读：[Grok 代充官网](https://grokvip.top) · [Grok API 国内调用](https://grokvip.top/guides/grok-api-china-2026/) · [Grok 国内充值总攻略](https://grokvip.top/guides/grok-recharge-china-guide-2026/) · [Grok 与 X Premium+ 区别](https://grokvip.top/guides/grok-vs-x-premium-2026/)
 
-> ⚠️ **免责声明**：本文为个人经验整理，非 xAI 官方指南。API 中转、代充服务均处于相关平台服务条款（ToS）的灰区，存在账号/接口风控可能，使用前请自行评估风险。价格、模型名、网关地址随渠道波动，以实际文档为准。请遵守所在地法律法规。
+> ⚠️ **免责声明**：本文为个人经验整理，非 xAI 官方指南，本站为非官方第三方服务。API 中转、代充服务均处于相关平台服务条款（ToS）的灰区，存在账号/接口风控可能，使用前请自行评估风险。价格、模型名、网关地址随渠道波动，以实际文档为准。请遵守所在地法律法规。
